@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* 1) توکن‌های تم (فقط custom properties داخل @theme) */
+@theme {
+  /* فونت‌ها */
+  --font-sans:
+    'Vazirmatn', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial;
+  --font-display: 'Vazirmatn', ui-sans-serif;
+
+  /* رنگ‌های پایه */
+  --color-page: oklch(16% 0 0); /* پس‌زمینه صفحه (لایت/تیره پیش‌فرض) */
+  --color-foreground: oklch(96% 0 0); /* رنگ متن */
+  --color-muted: oklch(70% 0.02 260); /* متن ثانویه */
+  --color-card: #4d4dbd66;
+
+  /* پالت برند */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #ceceee; /*done*/
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #4d4dbd; /*done*/
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  --color-gray-100: #ffffff; /*done*/
+
+  /* radius / shadow */
+  --radius-card: 1rem; /* rounded-card */
+  --radius-pill: 9999px; /* rounded-pill */
+  --shadow-card: 0 8px 28px 0 rgb(0 0 0 / 0.25); /* shadow-card */
+}
+
+/* 2) دارک‌مود: بیرون از @theme فقط override می‌کنیم */
+:root.dark {
+  --color-page: oklch(14% 0 0);
+  --color-foreground: oklch(97% 0 0);
+  --color-card: #2d2a52;
+}
+
+/* یا ترجیح سیستمی: */
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: oklch(14% 0 0);
+    --color-foreground: oklch(97% 0 0);
+    --color-card: #2d2a52;
+  }
+}
+*/
