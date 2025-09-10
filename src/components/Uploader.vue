@@ -1,8 +1,8 @@
 <!-- src/components/uploader/Uploader.vue -->
 <template>
-  <div class="grid place-items-center">
+  <div class="grid place-items-center w-full h-full">
     <div
-      class="relative w-full h-[calc(100vh-318px)] rounded-2xl shadow-card overflow-hidden transition"
+      class="relative w-full h-full rounded-2xl shadow-card overflow-hidden transition"
       :class="
         hasImage
           ? ''

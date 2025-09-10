@@ -1,6 +1,6 @@
 <template>
-  <h1 class="text-[24px] font-roboto">{{ header }}</h1>
-  <p class="mt-1 text-sm text-foreground/70" :show="subHeader">{{ subHeader }}</p>
+  <h1 class="text-[24px] font-roboto mt-2 text-gray-100">{{ header }}</h1>
+  <p class="text-sm text-gray-500" :show="subHeader">{{ subHeader }}</p>
   <br />
 </template>
 <script setup lang="ts">

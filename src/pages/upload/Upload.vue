@@ -2,13 +2,15 @@
   <main class="min-h-dvh flex flex-col items-center justify-center text-foreground p-6">
     <section class="flex flex-col w-full h-full rounded-[22px] px-6 py-5">
       <HeaderName :header="'Upload Photo'" />
-      <Uploader
-        v-model="imageUrl"
-        :uploadHandler="uploadHandler"
-        accept=".png,.jpg,.jpeg"
-        @remove="onRemove"
-        @error="(e) => console.error(e)"
-      />
+      <div class="h-[calc(100vh-318px)]">
+        <Uploader
+          v-model="imageUrl"
+          :uploadHandler="uploadHandler"
+          accept=".png,.jpg,.jpeg"
+          @remove="onRemove"
+          @error="(e) => console.error(e)"
+        />
+      </div>
     </section>
   </main>
 </template>
