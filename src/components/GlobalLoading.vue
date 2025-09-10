@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { useLoading } from '../../stores/use-loading'
+import { useLoading } from '../stores/use-loading'
 const loading = useLoading()
 </script>
 
