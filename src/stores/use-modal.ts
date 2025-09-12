@@ -1,9 +1,28 @@
 import { defineStore } from 'pinia'
+import type { Component } from 'vue'
+
+type ModalSize = 'medium' | 'large' | 'extraLarge'
+
 export const useModal = defineStore('modal', {
   state: () => ({
-    showMaskModal: false,
-    showEditModal: false,
-    showDeleteModal: false,
-    loading: false,
+    show: false,
+    title: '' as string,
+    size: 'large' as ModalSize,
+    component: null as Component | null,
+    props: {} as Record<string, any>,
   }),
+  actions: {
+    open(opts: { title?: string; size?: ModalSize; component: Component; props?: any }) {
+      this.title = opts.title ?? ''
+      this.size = opts.size ?? 'large'
+      this.component = opts.component
+      this.props = opts.props ?? {}
+      this.show = true
+    },
+    close() {
+      this.show = false
+      this.component = null
+      this.props = {}
+    },
+  },
 })

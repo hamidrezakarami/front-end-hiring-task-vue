@@ -1,6 +1,8 @@
 <template>
   <section class="h-20 bg-gray-900 flex fixed bottom-0 left-0 flex-row-reverse items-center w-full">
-    <CustomButton :name="name" :type="type" :disabled="disabled" @on-click="emit('on-click')" />
+    <div class="mr-[7%]">
+      <CustomButton :name="name" :type="type" :disabled="disabled" @on-click="emit('on-click')" />
+    </div>
   </section>
 </template>
 

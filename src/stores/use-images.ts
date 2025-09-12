@@ -6,6 +6,9 @@ export const useImages = defineStore('images', {
       if (v) this.current = await fileToDataUrl(v)
       else this.current = v
     },
+    setCurrentAsDataUrl(v: string) {
+      this.current = v
+    },
   },
 })
 

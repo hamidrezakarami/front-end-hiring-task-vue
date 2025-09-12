@@ -9,7 +9,7 @@
       <section class="flex flex-col gap-2">
         <div class="h-[calc(100vh-330px)] min-h-52">
           <Uploader
-            v-model="image.current"
+            v-model="images.current"
             :uploadHandler="uploadHandler"
             accept=".png,.jpg,.jpeg"
             @remove="onRemove"
@@ -33,13 +33,14 @@
 </template>
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useImages } from '../../stores'
+import { useImages, useLoading, useModal } from '../../stores'
 import Uploader from '../../components/Uploader.vue'
 import HeaderName from '../../components/HeaderName.vue'
 import CustomSelect from '../../components/forms/CustomSelect.vue'
 import CustomInput from '../../components/forms/CustomInput.vue'
 import CustomButton from '../../components/forms/CustomButton.vue'
 import CustomFooter from '../../components/CustomFooter.vue'
+import ManualMasking from '../../components/modals/ManualMasking/ManualMasking.vue'
 
 type RoomType = 'Bedroom' | 'Living Room' | 'Dining Room' | 'Office' | 'Kitchen'
 const internalCurrent = computed(() => uploaded.value[0] ?? preview.value[0] ?? null)
@@ -68,27 +69,47 @@ const emit = defineEmits<{
 const name = ref(props.initialName)
 const category = ref<RoomType>(props.initialCategory)
 const roomTypes: RoomType[] = ['Bedroom', 'Living Room', 'Dining Room', 'Office', 'Kitchen']
-const image = useImages()
+const images = useImages()
+const modal = useModal()
+const loading = useLoading()
 const validateName = (v: string) => v.trim().length >= 3
 
 function onClose() {
   emit('close')
 }
 function onManualMask() {
-  emit('manualMask')
+  modal.open({
+    title: 'Manual Masking',
+    size: 'large',
+    component: ManualMasking,
+    props: {
+      modelValue: { name: 'Image Item', category: 'Living Room' },
+      roomTypes: ['Living Room', 'Bedroom', 'Kitchen', 'Bathroom'],
+      // گرفتن خروجی‌ها:
+      onSave: (v: { name: string; category: string }) => {
+        // هر کاری باید بکنی
+        console.log('saved', v)
+        modal.close()
+      },
+      onCancel: () => modal.close(),
+      'onUpdate:modelValue': (v: any) => {
+        /* اگر خواستی دوطرفه نگه‌داری */
+      },
+    },
+  })
 }
 function onAdd() {
   emit('add', { name: name.value.trim(), category: category.value })
 }
 
 function onRemove() {
-  console.log('removed')
+  images.setCurrent(null)
 }
 
 async function uploadHandler(file: File) {
   return await loading.withLoading(async () => {
     await new Promise((r) => setTimeout(r, 900))
-    // router.push('/mask-item')
+    images.setCurrent(file)
     return URL.createObjectURL(file)
   }, 'Uploading…')
 }
