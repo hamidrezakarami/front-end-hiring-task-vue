@@ -12,7 +12,7 @@
         />
       </div>
     </section>
-    <ImageGalleryList />
+    <ImageGalleryList v-if="images.list.length" />
   </main>
 </template>
 

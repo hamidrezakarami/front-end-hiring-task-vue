@@ -1,11 +1,8 @@
 <template>
   <div class="w-full">
-    <!-- فیلترها -->
     <FilterPills v-model="active" :items="categories" />
-
-    <!-- لیست آیتم‌ها -->
     <ul class="space-y-4">
-      <li v-for="image in images.list" :key="images.id">
+      <li v-for="image in filteredItems" :key="image.id">
         <GalleryItem :item="image" @edit="onEdit" @delete="onDelete" />
       </li>
     </ul>
@@ -16,24 +13,39 @@
 import { ref, computed } from 'vue'
 import FilterPills from '../../components/forms/FilterPills.vue'
 import DeleteImage from '../../components/modals/upload/DeleteImage.vue'
+import ChangeItemName from '../../components/modals/upload/ChangeItemName.vue'
 import GalleryItem from './GalleryItem.vue'
 import { Pencil, Trash2 } from 'lucide-vue-next'
 import { useImages, useModal } from '../../stores'
+import type { ImageEntry } from '@/types'
 
 const images = useImages()
 const modal = useModal()
 
-/* ------------------ Filter state ------------------ */
 const active = ref('All')
 const categories = computed(() => {
   return ['All', 'Bedroom', 'Living Room', 'Dining Room', 'Office', 'Kitchen']
 })
 
 const filteredItems = computed(() =>
-  active.value === 'All' ? items.value : items.value.filter((i) => i.category === active.value),
+  active.value === 'All' ? images.list : images.list.filter((i) => i.category === active.value),
 )
 
-function onEdit(item) {}
+function onEdit(item: ImageEntry) {
+  modal.open({
+    title: 'Change Item Name',
+    size: 'large',
+    component: ChangeItemName,
+    props: {
+      item: item,
+      onSave: (v: ImageEntry) => {
+        images.updateById(v)
+        modal.close()
+      },
+      onCancel: () => modal.close(),
+    },
+  })
+}
 function onDelete(item) {
   modal.open({
     title: 'Delete Image',

@@ -103,7 +103,6 @@ async function onAdd() {
     images.addFromFile(images.current.file, name.value.trim(), category.value)
     images.clearCurrent()
     router.push('./upload')
-    return URL.createObjectURL(file)
   }, 'Saving…')
 }
 

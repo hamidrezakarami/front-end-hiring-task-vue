@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { type RoomType } from '@/types'
-import type { ImageEntry } from '@/interfaces'
+import type { ImageEntry } from '@/types'
 
 function uid() {
   return crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
@@ -50,9 +50,11 @@ export const useImages = defineStore('images', {
       return entry
     },
 
-    updateById(id: string, patch: Partial<Omit<ImageEntry, 'id'>>) {
-      const i = this.list.findIndex((x) => x.id === id)
-      if (i !== -1) this.list[i] = { ...this.list[i], ...patch }
+    updateById(patch: ImageEntry) {
+      const i = this.list.findIndex((x) => x.id === patch.id)
+
+      if (i !== -1) this.list[i] = patch
+      else console.error('id not found')
     },
 
     removeById(id: string) {
