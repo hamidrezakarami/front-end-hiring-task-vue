@@ -2,7 +2,7 @@
   <main class="h-full flex flex-col w-full gap-3">
     <dev class="flex h-full max-w-[814px] w-full max-h-[calc(100vh-400px)] bg-gray-850 rounded-2xl">
       <ImageDraw
-        :dataUrl="images.current"
+        :dataUrl="currentDataUrl"
         :tool="choice"
         :size="sizeMap[choice2]"
         color="#ffffff"
@@ -23,9 +23,9 @@
 import CircleIconRadio from './CircleIconRadio.vue'
 import ImageDraw from './ImageDraw.vue'
 import CustomButton from '../../forms/CustomButton.vue'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { Brush, Eraser } from 'lucide-vue-next'
-import { useImages } from '../../../stores'
+import { useImages, useModal } from '../../../stores'
 
 const choice = ref('brush')
 const choice2 = ref('mini')
@@ -40,12 +40,15 @@ const options2 = [
   { value: 'lg', size: 'lg' },
 ]
 const images = useImages()
+const modal = useModal()
 const painterRef = ref(null)
 const sizeMap = { mini: 2, sm: 4, md: 8, lg: 14 }
 
+const currentDataUrl = computed(() => images?.current?.dataUrl ?? '')
+
 async function onSave() {
   const data = await painterRef.value.exportMerged()
-  console.log('DATA URL length:', data)
-  images.setCurrentAsDataUrl(data)
+  images.updateCurrentFileDataUrl(data)
+  modal.close()
 }
 </script>

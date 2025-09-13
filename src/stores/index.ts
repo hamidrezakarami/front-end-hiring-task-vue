@@ -1,5 +1,4 @@
 export * from './counter'
-export * from './use-files'
 export * from './use-modal'
 export * from './use-images'
 export * from './use-uploader'

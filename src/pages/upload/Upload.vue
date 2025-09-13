@@ -12,12 +12,14 @@
         />
       </div>
     </section>
+    <ImageGalleryList />
   </main>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 import Uploader from '../../components/Uploader.vue'
+import ImageGalleryList from './ImageGalleryList.vue'
 import HeaderName from '../../components/HeaderName.vue'
 import { useLoading, useImages } from '../../stores'
 import { useRouter } from 'vue-router'
@@ -30,13 +32,13 @@ const images = useImages()
 async function uploadHandler(file: File) {
   return await loading.withLoading(async () => {
     await new Promise((r) => setTimeout(r, 900))
-    images.setCurrent(file)
+    images.setCurrentFile(file)
     router.push('/mask-item')
     return URL.createObjectURL(file)
   }, 'Uploading…')
 }
 
 function onRemove() {
-  images.setCurrent(null)
+  images.clearCurrent()
 }
 </script>

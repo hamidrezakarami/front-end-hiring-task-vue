@@ -1,6 +1,4 @@
-import { ref, onBeforeUnmount, computed, watch, type Ref } from 'vue'
-
-export type RoomType = 'Bedroom' | 'Living room' | 'Dining room' | 'Office' | 'Kitchen' // اگر لازم داری
+import { ref, computed, watch, type Ref } from 'vue'
 
 export type UploadedFile = {
   type: 'image' | 'file'

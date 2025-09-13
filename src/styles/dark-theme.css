@@ -15,22 +15,18 @@
   --color-card: #4d4dbd66;
 
   /* پالت برند */
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #ceceee; /*done*/
-  --color-brand-300: #a3a3de; /*done*/
-  --color-brand-400: #818cf8;
-  --color-brand-500: #4d4dbd; /*done*/
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
+  --color-brand-200: #ceceee;
+  --color-brand-300: #a3a3de;
+  --color-brand-500: #4d4dbd;
 
-  --color-gray-100: #ffffff; /*done*/
-  --color-gray-500: #a8a8ba; /*done*/
-  --color-gray-850: #333336; /*done*/
-  --color-gray-900: #222225; /*done*/
+  --color-gray-100: #ffffff;
+  --color-gray-500: #a8a8ba;
+  --color-gray-600: #868695;
+  --color-gray-850: #333336;
+  --color-gray-900: #222225;
 
+  --color-red-300: #ff0202;
+  --color-red-500: #bd4d4d;
   /* radius / shadow */
   --radius-card: 1rem; /* rounded-card */
   --radius-pill: 9999px; /* rounded-pill */
