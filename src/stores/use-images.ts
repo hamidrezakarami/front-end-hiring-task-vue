@@ -58,7 +58,9 @@ export const useImages = defineStore('images', {
     },
 
     removeById(id: string) {
-      this.list = this.list.filter((x) => x.id !== id)
+      const i = this.list.findIndex((x) => x.id === id)
+      if (i !== -1) this.list = this.list.filter((x) => x.id !== id)
+      else console.error('id not found')
     },
 
     clearList() {
