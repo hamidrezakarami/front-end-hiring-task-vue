@@ -1,6 +1,8 @@
 <template>
-  <div class="flex items-center justify-center bg-page w-full h-full m-0 p-0">
-    <div class="max-w-[620px] w-full h-full m-0 p-0">
+  <div
+    class="flex items-center justify-center bg-page w-full h-full m-0 p-0 overflow-y-auto overflow-x-hidden"
+  >
+    <div class="max-w-[620px] w-full h-full mx-8 my-1 p-0">
       <RouterView />
     </div>
   </div>

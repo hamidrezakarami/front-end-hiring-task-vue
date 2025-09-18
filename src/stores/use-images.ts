@@ -26,7 +26,7 @@ export const useImages = defineStore('images', {
       const fileProcessor = useFileProcessing({
         maxSizeMB: 10,
         acceptedExtensions: ['png', 'jpg', 'jpeg', 'webp'],
-        acceptedMimeTypes: ['image/jpeg', 'image/png', 'image/webp']
+        acceptedMimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
       })
 
       try {
@@ -43,7 +43,7 @@ export const useImages = defineStore('images', {
           file,
           dataUrl: processedFile.dataUrl,
           name: null,
-          category: null
+          category: null,
         }
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Failed to process file'
@@ -62,29 +62,21 @@ export const useImages = defineStore('images', {
       this.errors = []
     },
 
-    async addFromFile(file: File, name: string, category: RoomType): Promise<ImageEntry | null> {
+    async addFromFile(
+      file: File,
+      dataUrl: string,
+      name: string,
+      category: RoomType,
+    ): Promise<ImageEntry | null> {
       this.errors = []
 
-      const fileProcessor = useFileProcessing({
-        maxSizeMB: 10,
-        acceptedExtensions: ['png', 'jpg', 'jpeg', 'webp'],
-        acceptedMimeTypes: ['image/jpeg', 'image/png', 'image/webp']
-      })
-
       try {
-        const processedFile = await fileProcessor.processFile(file)
-
-        if (!processedFile.isValid) {
-          this.errors.push(processedFile.error || 'File processing failed')
-          return null
-        }
-
         const entry: ImageEntry = {
           id: uid(),
           file,
-          dataUrl: processedFile.dataUrl,
+          dataUrl,
           name,
-          category
+          category,
         }
 
         this.list.push(entry)

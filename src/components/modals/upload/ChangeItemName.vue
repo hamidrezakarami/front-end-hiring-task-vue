@@ -1,26 +1,12 @@
 <template>
   <main class="flex flex-col gap-8">
     <div class="flex flex-col gap-4">
-      <CustomInput
-        v-bind="getFieldProps('name')"
-        label="Name"
-        placeholder="Enter item name"
-      />
-      <CustomSelect
-        v-bind="getFieldProps('category')"
-        :items="roomTypes"
-        label="Category"
-      />
+      <CustomInput v-bind="getFieldProps('name')" label="Name" placeholder="Enter item name" />
+      <CustomSelect v-bind="getFieldProps('category')" :items="roomTypes" label="Category" />
     </div>
-
-    <div class="flex flex-row w-full h-full gap-2">
+    <div class="flex flex-col-reverse sm:flex-row w-full h-full gap-2 justify-end">
       <CustomButton name="Cancel" type="cancel" :disabled="false" @on-click="emit('cancel')" />
-      <CustomButton
-        name="Save"
-        type="primary"
-        :disabled="false"
-        @on-click="onSaveClick"
-      />
+      <CustomButton name="Save" type="primary" :disabled="false" @on-click="onSaveClick" />
     </div>
   </main>
 </template>
@@ -34,7 +20,7 @@ import { useFormValidation, validationRules } from '@/composables'
 import { useImages } from '@/stores'
 import type { ImageEntry, RoomType } from '@/types'
 
-const roomTypes: RoomType[] = ['Bedroom', 'Living Room', 'Dining Room', 'Office', 'Kitchen']
+const roomTypes: RoomType[] = ['Living Room', 'Bedroom', 'Dining Room', 'Office', 'Kitchen']
 
 const props = defineProps<{
   item: ImageEntry
@@ -45,34 +31,28 @@ const emit = defineEmits<{
   (e: 'save', item: ImageEntry): void
 }>()
 
-const {
-  getFieldProps,
-  handleSubmit
-} = useFormValidation(
+const { getFieldProps, handleSubmit } = useFormValidation(
   {
     name: props.item.name || '',
-    category: props.item.category || 'Living Room'
+    category: props.item.category || 'Living Room',
   },
   {
     name: [
       validationRules.minLength(3, 'Name must be at least 3 characters'),
-      validationRules.unique(
-        () => {
-          const images = useImages()
-          return images.list
-            .filter(item => item.id !== props.item.id) // Exclude current item when editing
-            .map(item => item.name || '')
-            .filter(Boolean)
-        },
-        'This name already exists'
-      )
+      validationRules.unique(() => {
+        const images = useImages()
+        return images.list
+          .filter((item) => item.id !== props.item.id) // Exclude current item when editing
+          .map((item) => item.name || '')
+          .filter(Boolean)
+      }, 'This name already exists'),
     ],
-    category: validationRules.required('Category is required')
+    category: validationRules.required('Category is required'),
   },
   {
     validateOnChange: true,
-    validateOnBlur: true
-  }
+    validateOnBlur: true,
+  },
 )
 
 watch(
@@ -81,7 +61,7 @@ watch(
     getFieldProps('name')['onUpdate:modelValue'](newItem.name || '')
     getFieldProps('category')['onUpdate:modelValue'](newItem.category || 'Living Room')
   },
-  { deep: true }
+  { deep: true },
 )
 
 function onSaveClick() {
@@ -89,7 +69,7 @@ function onSaveClick() {
     emit('save', {
       ...props.item,
       name: values.name,
-      category: values.category as RoomType
+      category: values.category as RoomType,
     })
   })
 }

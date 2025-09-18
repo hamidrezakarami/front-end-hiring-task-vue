@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-wrap gap-2" role="radiogroup">
+  <div class="flex flex-nowrap gap-2 mb-6 overflow-x-auto" role="radiogroup">
     <button
       v-for="opt in normItems"
       :key="opt.value"
@@ -7,11 +7,13 @@
       :aria-checked="isSelected(opt.value)"
       :tabindex="isSelected(opt.value) ? 0 : -1"
       @click="select(opt.value)"
-      class="px-3 py-1.5 rounded-full border text-sm flex items-center gap-2 transition select-none focus:outline-none focus:ring-2 focus:ring-indigo-400"
+      class="px-3 py-1.5 rounded-lg border text-sm flex items-center gap-2 transition select-none focus:outline-none focus:ring-2 focus:ring-indigo-400"
       :class="isSelected(opt.value) ? selectedClass : unselectedClass"
     >
       <Check v-if="showCheck && isSelected(opt.value)" class="w-4 h-4" />
-      {{ opt.label }}
+      <p class="text-nowrap">
+        {{ opt.label }}
+      </p>
     </button>
   </div>
 </template>

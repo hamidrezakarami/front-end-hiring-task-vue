@@ -1,11 +1,12 @@
 <template>
   <div class="w-full">
     <FilterPills v-model="active" :items="categories" />
-    <ul class="space-y-4">
+    <ul v-if="filteredItems.length" class="space-y-4">
       <li v-for="image in filteredItems" :key="image.id">
         <GalleryItem :item="image" @edit="onEdit" @delete="onDelete" />
       </li>
     </ul>
+    <h2 v-else>No image in this category</h2>
   </div>
 </template>
 

@@ -29,16 +29,16 @@
     </div>
 
     <!-- اکشن‌ها -->
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="flex items-center justify-center h-auto gap-2 my-auto">
       <button
-        class="p-2 rounded-md border border-gray-600 text-gray-200 hover:bg-gray-700/60 transition focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        class="px-1 py-2 rounded-md text-gray-200 hover:bg-gray-700/60 transition focus:outline-none focus:ring-2 focus:ring-indigo-400"
         title="Edit"
         @click="$emit('edit', item)"
       >
         <Pencil class="w-4 h-4" />
       </button>
       <button
-        class="p-2 rounded-md border border-gray-600 text-gray-200 hover:bg-gray-700/60 transition focus:outline-none focus:ring-2 focus:ring-rose-400"
+        class="px-1 py-2 rounded-md text-gray-200 hover:bg-gray-700/60 transition focus:outline-none focus:ring-2 focus:ring-rose-400"
         title="Delete"
         @click="$emit('delete', item)"
       >

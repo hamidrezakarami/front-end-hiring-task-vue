@@ -7,7 +7,7 @@
       'bg-brand-500  text-white hover:bg-brand-600': type === 'primary',
       'bg-red-500  text-white hover:bg-red-300': type === 'danger',
       ' bg-transparent  text-brand-500 hover:bg-[#8d7ffb14]': type === 'cancel',
-      ' w-max min-w-32 items-center rounded-pill px-6 py-3 text-sm  focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40': true,
+      ' sm:w-max w-full min-w-32 items-center rounded-pill px-6 py-3 text-sm  focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer': true,
     }"
     :disabled="disabled"
     @click="emit('on-click')"

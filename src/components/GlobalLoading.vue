@@ -3,7 +3,7 @@
     <transition name="fade">
       <div
         v-if="loading.isLoading"
-        class="fixed inset-0 z-[9999] grid place-items-center bg-black/50 backdrop-blur-[2px]"
+        class="fixed inset-0 z-[9999] grid place-items-center bg-black backdrop-blur-[2px]"
       >
         <div
           class="flex flex-col items-center gap-3 rounded-2xl bg-zinc-900 text-zinc-100 px-6 py-5 shadow-card border border-white/10"

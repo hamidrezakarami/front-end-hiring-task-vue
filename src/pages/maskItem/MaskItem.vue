@@ -1,6 +1,6 @@
 <template>
   <main class="h-full">
-    <div class="w-full h-[calc(100vh-80px)] overflow-auto">
+    <div class="w-full h-[calc(100vh-80px)]">
       <HeaderName
         :header="'Mask Items'"
         :subHeader="'Select an object or brush on objects you want to redesign'"
@@ -25,15 +25,17 @@
             />
           </div>
           <div>
-            <CustomSelect
-              v-bind="getFieldProps('category')"
-              :items="roomTypes"
-              label="Category"
-            />
+            <CustomSelect v-bind="getFieldProps('category')" :items="roomTypes" label="Category" />
           </div>
         </div>
-        <CustomButton :name="'Manual Masking'" :type="'secondary'" :disabled="false" @on-click="onManualMask" />
+        <CustomButton
+          :name="'Manual Masking'"
+          :type="'secondary'"
+          :disabled="false"
+          @on-click="onManualMask"
+        />
       </section>
+      <br />
     </div>
 
     <CustomFooter :name="'Add'" :type="'primary'" :disabled="false" @on-click="onAdd" />
@@ -53,7 +55,6 @@ import ManualMasking from '../../components/modals/ManualMasking/ManualMasking.v
 import type { RoomType } from '@/types'
 import { useRouter } from 'vue-router'
 
-
 const props = withDefaults(
   defineProps<{
     imageSrc: string
@@ -61,7 +62,7 @@ const props = withDefaults(
     initialCategory?: RoomType
   }>(),
   {
-    initialName: 'Image Item',
+    initialName: '',
     initialCategory: 'Living Room',
   },
 )
@@ -74,35 +75,32 @@ const emit = defineEmits<{
   (e: 'add', payload: { name: string; category: RoomType }): void
 }>()
 
-const roomTypes: RoomType[] = ['Bedroom', 'Living Room', 'Dining Room', 'Office', 'Kitchen']
+const roomTypes: RoomType[] = ['Living Room', 'Bedroom', 'Dining Room', 'Office', 'Kitchen']
 const images = useImages()
 const modal = useModal()
 const loading = useLoading()
 const router = useRouter()
 
 // Form validation setup
-const {
-  getFieldProps,
-  handleSubmit
-} = useFormValidation(
+const { getFieldProps, handleSubmit } = useFormValidation(
   {
     name: props.initialName,
-    category: props.initialCategory
+    category: props.initialCategory,
   },
   {
     name: [
       validationRules.minLength(3, 'Name must be at least 3 characters'),
       validationRules.unique(
-        () => images.list.map(item => item.name || '').filter(Boolean),
-        'This name already exists'
-      )
+        () => images.list.map((item) => item.name || '').filter(Boolean),
+        'This name already exists',
+      ),
     ],
-    category: validationRules.required('Category is required')
+    category: validationRules.required('Category is required'),
   },
   {
     validateOnChange: true,
-    validateOnBlur: true
-  }
+    validateOnBlur: true,
+  },
 )
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -115,8 +113,8 @@ function onManualMask() {
     size: 'large',
     component: ManualMasking,
     props: {
-      modelValue: { name: 'Image Item', category: 'Living Room' },
-      roomTypes: ['Living Room', 'Bedroom', 'Kitchen', 'Bathroom'],
+      modelValue: { name: '', category: 'Living Room' },
+      roomTypes: ['Living Room', 'Bedroom', 'Dining Room', 'Office', 'Kitchen'],
       onSave: () => {
         modal.close()
       },
@@ -126,14 +124,24 @@ function onManualMask() {
   })
 }
 async function onAdd() {
-  return await handleSubmit(async (values) => {
-    return await loading.withLoading(async () => {
-      await new Promise((r) => setTimeout(r, 900))
-      images.addFromFile(images.current.file, values.name.trim(), values.category as RoomType)
-      images.clearCurrent()
-      router.push('./upload')
-    }, 'Saving…')
-  })
+  if (!images?.current?.file) {
+    alert('please upload photo')
+    return
+  } else {
+    return await handleSubmit(async (values) => {
+      return await loading.withLoading(async () => {
+        await new Promise((r) => setTimeout(r, 900))
+        images.addFromFile(
+          images.current.file,
+          images.current.dataUrl,
+          values.name.trim(),
+          values.category as RoomType,
+        )
+        images.clearCurrent()
+        router.push('./upload')
+      }, 'Saving…')
+    })
+  }
 }
 
 function onRemove() {

@@ -110,12 +110,12 @@
           </header>
 
           <!-- بدنه -->
-          <div class="mt-4">
+          <div class="mt-4 w-full">
             <slot />
           </div>
 
           <!-- فوتر اختیاری -->
-          <div class="mt-5">
+          <div class="mt-5 w-full">
             <slot name="footer" />
           </div>
         </div>
