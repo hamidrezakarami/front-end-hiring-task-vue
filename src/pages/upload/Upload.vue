@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <main class="min-h-dvh flex flex-col items-center justify-center text-foreground p-6">
     <section class="flex flex-col w-full h-full rounded-[22px] px-6 py-5">

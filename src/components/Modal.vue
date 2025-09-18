@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <teleport to="body">
     <!-- بک‌دراپ -->
@@ -194,6 +195,8 @@ const desktopMaxW = computed(() => {
       return 'max-w-lg' // ~32rem
     case 'extraLarge':
       return 'max-w-2xl' // ~42rem
+    default:
+      return 'max-w-lg'
   }
 })
 </script>

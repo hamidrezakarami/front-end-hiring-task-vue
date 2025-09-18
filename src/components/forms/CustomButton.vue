@@ -16,7 +16,7 @@
   </button>
 </template>
 <script setup lang="ts">
-const props = withDefaults(
+withDefaults(
   defineProps<{
     name?: string
     type: 'primary' | 'secondary' | 'danger' | 'cancel'

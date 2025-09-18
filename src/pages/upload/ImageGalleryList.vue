@@ -15,7 +15,7 @@ import FilterPills from '../../components/forms/FilterPills.vue'
 import DeleteImage from '../../components/modals/upload/DeleteImage.vue'
 import ChangeItemName from '../../components/modals/upload/ChangeItemName.vue'
 import GalleryItem from './GalleryItem.vue'
-import { Pencil, Trash2 } from 'lucide-vue-next'
+// import { Pencil, Trash2 } from 'lucide-vue-next'
 import { useImages, useModal } from '../../stores'
 import type { ImageEntry } from '@/types'
 
@@ -46,13 +46,14 @@ function onEdit(item: ImageEntry) {
     },
   })
 }
-function onDelete(item) {
+
+function onDelete(item: ImageEntry) {
   modal.open({
     title: 'Delete Image',
     size: 'medium',
     component: DeleteImage,
     props: {
-      onDelete: (v) => {
+      onDelete: () => {
         images.removeById(item.id)
         modal.close()
       },

@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import CustomButton from './forms/CustomButton.vue'
-const props = withDefaults(
+withDefaults(
   defineProps<{
     name: string
     type: 'primary' | 'secondary'

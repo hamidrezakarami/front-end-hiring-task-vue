@@ -1,4 +1,5 @@
 import { ref, computed, watch, type Ref } from 'vue'
+import { useFileProcessing } from '@/composables'
 
 export type UploadedFile = {
   type: 'image' | 'file'
@@ -13,6 +14,7 @@ export type PreviewItem = {
   fileName: string
   previewSrc?: string
   error?: boolean
+  errorMessage?: string
 }
 
 export type UseUploaderOptions = {
@@ -23,7 +25,7 @@ export type UseUploaderOptions = {
   maxSizeMB?: number // حداکثر حجم هر فایل
   uploadHandler: (file: File) => Promise<string> // باید URL فایل روی سرور برگرداند
   onChange?: (list: UploadedFile[]) => void
-  onError?: (err: any) => void
+  onError?: (err: Error) => void
   onAdd?: () => void
   onOpen?: () => void
   bindCurrent: Ref<string | null> | undefined
@@ -50,63 +52,81 @@ export function useUploader(opts: UseUploaderOptions) {
   const uploaded = ref<UploadedFile[]>([])
   const preview = ref<PreviewItem[]>([])
 
-  const validImageTypes = ['image/jpeg', 'image/png', 'image/webp']
+  // Use the file processing composable for validation and processing
+  const acceptedExtensions = options.accept.split(',').map(ext => ext.trim().replace('.', ''))
+  const acceptedMimeTypes = options.type === 'image'
+    ? ['image/jpeg', 'image/png', 'image/webp']
+    : ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'application/zip', 'application/x-rar-compressed']
+
+  const fileProcessor = useFileProcessing({
+    maxSizeMB: options.maxSizeMB,
+    acceptedExtensions,
+    acceptedMimeTypes
+  })
 
   function openPicker() {
     options.onOpen?.()
     inputRef.value?.click()
   }
 
-  function parseAccept(): string[] {
-    return options.accept.split(',').map((s) => s.trim().replace('.', '').toLowerCase())
-  }
-
-  function validate(files: File[]) {
+  function validateFiles(files: File[]) {
     if (!files.length) return { ok: false, reason: 'EMPTY' }
 
     if (uploaded.value.length + files.length > options.max) {
       throw new Error(`فقط ${options.max} فایل قابل بارگذاری است.`)
     }
 
-    const exts = parseAccept()
-    for (const f of files) {
-      const ext = f.name.split('.').pop()?.toLowerCase()
-      if (!ext || !exts.includes(ext)) {
-        throw new Error(`پسوند مجاز: ${exts.join(', ')}`)
-      }
-      const sizeMB = f.size / 1024 ** 2
-      if (sizeMB > options.maxSizeMB) {
-        throw new Error(`حجم هر فایل نباید بیش از ${options.maxSizeMB}MB باشد.`)
-      }
+    const { valid, invalid } = fileProcessor.validateFiles(files)
+
+    if (invalid.length > 0) {
+      throw new Error(invalid[0].error)
     }
+
+    return { ok: true, validFiles: valid }
   }
 
   async function handleFiles(list: File[]) {
     try {
       options.onAdd?.()
-      validate(list)
+      const validation = validateFiles(list)
+
+      if (!validation.ok) return
 
       // فقط تا سقف مجاز اضافه کن
       const room = options.max - uploaded.value.length
       const slice = list.slice(0, room)
 
-      for (const file of slice) {
-        const isImage = validImageTypes.includes(file.type)
-        const objUrl = isImage ? URL.createObjectURL(file) : undefined
+      // Process files using the composable
+      const processedFiles = await fileProcessor.processFiles(slice)
+
+      for (const processedFile of processedFiles) {
+        if (!processedFile.isValid) {
+          const p: PreviewItem = {
+            type: fileProcessor.isImageFile(processedFile.file) ? 'image' : 'file',
+            file: processedFile.file,
+            fileName: processedFile.name,
+            previewSrc: processedFile.dataUrl || undefined,
+            error: true,
+            errorMessage: processedFile.error
+          }
+          preview.value.push(p)
+          options.onError?.(new Error(processedFile.error))
+          continue
+        }
 
         // آیتم پیش‌نمایش
         const p: PreviewItem = {
-          type: isImage ? 'image' : 'file',
-          file,
-          fileName: file.name,
-          previewSrc: objUrl,
+          type: fileProcessor.isImageFile(processedFile.file) ? 'image' : 'file',
+          file: processedFile.file,
+          fileName: processedFile.name,
+          previewSrc: processedFile.dataUrl,
           error: false,
         }
         preview.value.push(p)
 
         try {
           // آپلود واقعی
-          const remoteUrl = await options.uploadHandler(file)
+          const remoteUrl = await options.uploadHandler(processedFile.file)
 
           // انتقال از preview به uploaded
           uploaded.value.push({
@@ -122,6 +142,7 @@ export function useUploader(opts: UseUploaderOptions) {
           options.onChange?.(uploaded.value)
         } catch (e) {
           p.error = true
+          p.errorMessage = e instanceof Error ? e.message : 'Upload failed'
           options.onError?.(e)
         }
       }
@@ -135,6 +156,7 @@ export function useUploader(opts: UseUploaderOptions) {
   async function retry(item: PreviewItem) {
     try {
       item.error = false
+      item.errorMessage = undefined
       const url = await options.uploadHandler(item.file)
       uploaded.value.push({
         type: item.type,
@@ -146,6 +168,7 @@ export function useUploader(opts: UseUploaderOptions) {
       options.onChange?.(uploaded.value)
     } catch (e) {
       item.error = true
+      item.errorMessage = e instanceof Error ? e.message : 'Upload failed'
       options.onError?.(e)
     }
   }
@@ -153,7 +176,7 @@ export function useUploader(opts: UseUploaderOptions) {
   function remove(item: UploadedFile | PreviewItem) {
     // اگر در آپلودشده‌هاست
     const i = uploaded.value.findIndex(
-      (u) => u.previewSrc && u.previewSrc === (item as any).previewSrc,
+      (u) => u.previewSrc && u.previewSrc === (item as UploadedFile).previewSrc,
     )
     if (i >= 0) {
       const u = uploaded.value[i]
@@ -164,7 +187,7 @@ export function useUploader(opts: UseUploaderOptions) {
     }
     // اگر در پیش‌نمایش است
     const j = preview.value.findIndex(
-      (p) => p.previewSrc && p.previewSrc === (item as any).previewSrc,
+      (p) => p.previewSrc && p.previewSrc === (item as PreviewItem).previewSrc,
     )
     if (j >= 0) {
       const p = preview.value[j]
@@ -195,7 +218,7 @@ export function useUploader(opts: UseUploaderOptions) {
   }
   const current = computed(() => uploaded.value[0] ?? preview.value[0] ?? null)
   const currentImage = computed<string | undefined>(
-    () => (current.value?.previewSrc ?? (current.value as any)?.src) as string | undefined,
+    () => (current.value?.previewSrc ?? (current.value as UploadedFile)?.src) as string | undefined,
   )
 
   // اگر کاربر bindCurrent داده، هر تغییر را sync کن

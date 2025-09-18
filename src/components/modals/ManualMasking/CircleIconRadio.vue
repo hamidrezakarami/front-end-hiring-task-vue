@@ -17,8 +17,7 @@
   </div>
 </template>
 
-<script setup>
-import { computed, watch } from 'vue'
+<script setup lang="ts">
 
 const props = defineProps({
   items: { type: Array, default: () => [] }, // [{ value:any, icon:Component }]
