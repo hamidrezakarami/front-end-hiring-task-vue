@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-row w-full h-full gap-2">
+  <div class="flex flex-col-reverse sm:flex-row w-full h-full gap-2 justify-end">
     <CustomButton name="Cancel" type="cancel" @on-click="emit('cancel')" />
     <CustomButton name="Delete" type="danger" @on-click="emit('delete')" />
   </div>

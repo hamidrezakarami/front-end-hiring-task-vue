@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <!-- src/components/uploader/Uploader.vue -->
 <template>
   <div class="grid place-items-center w-full h-full">
@@ -78,7 +79,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string | null): void
   (e: 'remove'): void
-  (e: 'error', err: any): void
+  (e: 'error', err: Error): void
   (e: 'upload-start'): void
   (e: 'upload-success', value: string): void
 }>()
@@ -86,12 +87,9 @@ const emit = defineEmits<{
 const {
   inputRef,
   dragging,
-  uploaded,
-  preview,
   openPicker,
   onChange,
   onDrop,
-  remove,
   clearAll,
   currentImage, // ← از useUploader می‌گیریم
 } = useUploader({

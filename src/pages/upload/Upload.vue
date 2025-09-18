@@ -1,8 +1,14 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <main class="min-h-dvh flex flex-col items-center justify-center text-foreground p-6">
-    <section class="flex flex-col w-full h-full rounded-[22px] px-6 py-5">
+  <main class="min-h-dvh flex flex-col items-center justify-center text-foreground">
+    <section class="flex flex-col w-full h-full rounded-[22px] py-5">
       <HeaderName :header="'Upload Photo'" />
-      <div class="h-[calc(100vh-318px)]">
+      <div
+        :class="{
+          'h-[calc(100vh-318px)]': !images.list.length,
+          'h-[calc(100vh-518px)]': images.list.length,
+        }"
+      >
         <Uploader
           v-model="imageUrl"
           :uploadHandler="uploadHandler"
@@ -31,7 +37,7 @@ const images = useImages()
 
 async function uploadHandler(file: File) {
   return await loading.withLoading(async () => {
-    await new Promise((r) => setTimeout(r, 900))
+    await new Promise((r) => setTimeout(r, 2000))
     images.setCurrentFile(file)
     router.push('/mask-item')
     return URL.createObjectURL(file)

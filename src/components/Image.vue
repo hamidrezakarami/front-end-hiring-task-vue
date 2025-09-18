@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <div class="relative w-full h-full rounded-2xl overflow-hidden">
     <img

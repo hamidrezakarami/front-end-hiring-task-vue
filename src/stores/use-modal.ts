@@ -9,10 +9,10 @@ export const useModal = defineStore('modal', {
     title: '' as string,
     size: 'large' as ModalSize,
     component: null as Component | null,
-    props: {} as Record<string, any>,
+    props: {} as Record<string, unknown>,
   }),
   actions: {
-    open(opts: { title?: string; size?: ModalSize; component: Component; props?: any }) {
+    open(opts: { title?: string; size?: ModalSize; component: Component; props?: Record<string, unknown> }) {
       this.title = opts.title ?? ''
       this.size = opts.size ?? 'large'
       this.component = opts.component

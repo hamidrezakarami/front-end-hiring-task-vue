@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <template>
   <teleport to="body">
     <!-- بک‌دراپ -->
@@ -109,12 +110,12 @@
           </header>
 
           <!-- بدنه -->
-          <div class="mt-4">
+          <div class="mt-4 w-full">
             <slot />
           </div>
 
           <!-- فوتر اختیاری -->
-          <div class="mt-5">
+          <div class="mt-5 w-full">
             <slot name="footer" />
           </div>
         </div>
@@ -194,6 +195,8 @@ const desktopMaxW = computed(() => {
       return 'max-w-lg' // ~32rem
     case 'extraLarge':
       return 'max-w-2xl' // ~42rem
+    default:
+      return 'max-w-lg'
   }
 })
 </script>

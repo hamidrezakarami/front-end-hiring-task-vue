@@ -1,11 +1,12 @@
 <template>
   <div class="w-full">
     <FilterPills v-model="active" :items="categories" />
-    <ul class="space-y-4">
+    <ul v-if="filteredItems.length" class="space-y-4">
       <li v-for="image in filteredItems" :key="image.id">
         <GalleryItem :item="image" @edit="onEdit" @delete="onDelete" />
       </li>
     </ul>
+    <h2 v-else>No image in this category</h2>
   </div>
 </template>
 
@@ -15,7 +16,7 @@ import FilterPills from '../../components/forms/FilterPills.vue'
 import DeleteImage from '../../components/modals/upload/DeleteImage.vue'
 import ChangeItemName from '../../components/modals/upload/ChangeItemName.vue'
 import GalleryItem from './GalleryItem.vue'
-import { Pencil, Trash2 } from 'lucide-vue-next'
+// import { Pencil, Trash2 } from 'lucide-vue-next'
 import { useImages, useModal } from '../../stores'
 import type { ImageEntry } from '@/types'
 
@@ -46,13 +47,14 @@ function onEdit(item: ImageEntry) {
     },
   })
 }
-function onDelete(item) {
+
+function onDelete(item: ImageEntry) {
   modal.open({
     title: 'Delete Image',
     size: 'medium',
     component: DeleteImage,
     props: {
-      onDelete: (v) => {
+      onDelete: () => {
         images.removeById(item.id)
         modal.close()
       },
